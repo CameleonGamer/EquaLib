@@ -529,3 +529,98 @@ body > .max-w-7xl > .bg-\[\#09152B\], body > .max-w-7xl > .bg-\[\#0D1B36\] {
     background: rgba(17,25,46,.96) !important;
   }
 }
+
+
+/* UX refinement v2 — clearer actions, lighter surfaces, accessible mobile targets */
+.eq-primary-action,
+.eq-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font: 650 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.eq-primary-action {
+  color: #101b32 !important;
+  background: linear-gradient(135deg, #dce9ff, #a9c8ff);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: 0 8px 24px rgba(113,157,255,.20), inset 0 1px 0 #fff;
+}
+.eq-primary-action:hover { background: #edf4ff; transform: translateY(-1px); }
+.eq-secondary-action {
+  color: #e7efff !important;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(190,211,255,.28);
+}
+.eq-secondary-action:hover { background: rgba(255,255,255,.12); border-color: rgba(190,211,255,.5); }
+.eq-primary-action:focus-visible, .eq-secondary-action:focus-visible {
+  outline: 3px solid #9cecf2 !important;
+  outline-offset: 3px;
+}
+.ruby-beta-marquee-track { animation: none !important; transform: none !important; }
+.ruby-beta-item[aria-hidden="true"] { display: none !important; }
+.ruby-beta-banner { padding-right: 42px; }
+#math-canvas { display: none !important; }
+main { scroll-margin-top: 24px; }
+#catalog-search-input, #catalog-sort, main input, main select, main textarea {
+  min-height: 46px;
+}
+#catalog-search-input { font-size: 16px !important; }
+#catalog-list > *, #catalog-list article, .sim-gallery-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#drop-zone {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px !important;
+  background: rgba(255,255,255,.045) !important;
+  box-shadow: none !important;
+}
+#drop-zone:focus-visible { outline: 3px solid var(--eq-cyan) !important; outline-offset: 4px; }
+.converter-ascii-logo { display: none; }
+@media (max-width: 767px) {
+  header .max-w-7xl { gap: 8px !important; }
+  header nav a, header nav button,
+  header #sound-toggle-btn, header #crt-toggle-btn, header #help-modal-btn,
+  header #settings-modal-btn, header #nav-guide-mobile-btn,
+  #connect-btn, #close-ruby-banner-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  header nav { gap: 3px !important; }
+  header nav a, header nav button { padding: 10px 12px !important; font-size: 12px !important; }
+  header #connection-badge { font-size: 11px !important; }
+  body > section.relative.z-10 h1 {
+    font-size: clamp(2rem, 8.5vw, 3rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.045em !important;
+  }
+  body > section.relative.z-10 p { font-size: 15px !important; line-height: 1.65 !important; }
+  .eq-primary-action, .eq-secondary-action { width: 100%; min-height: 48px; }
+  main [id^="tab-btn-"] { font-size: 12px !important; min-height: 48px; }
+  main #tab-btn-wallpaper span:last-child { display: inline !important; }
+  #category-filters button, #catalog-list button { min-height: 44px; }
+  #catalog-sort { min-height: 44px; font-size: 14px !important; }
+  .ruby-beta-banner { font-size: 12px; }
+  .ruby-beta-item { gap: 8px; }
+  #drop-zone { min-height: 180px; padding: 24px 16px !important; }
+  #inspect-card, #result-card { padding: 18px !important; }
+  #inspect-card .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .converter-ascii-logo { display: none !important; }
+}
+@media (max-width: 380px) {
+  main [id^="tab-btn-"] { font-size: 11px !important; }
+  header nav a, header nav button { padding-inline: 9px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-primary-action, .eq-secondary-action, #catalog-list > * { transition: none !important; }
+}
