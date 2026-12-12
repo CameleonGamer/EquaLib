@@ -219,3 +219,95 @@ footer :is(a,p,span) { color: #d7e0ec !important; }
   header { box-shadow: 0 3px 0 #101827 !important; }
   main [class*="backdrop-blur"] { padding: 12px; }
 }
+
+
+/* Mobile-first usability pass — tested by layout constraints, not just scaling. */
+html { overflow-x: clip; }
+body { min-width: 320px; overflow-x: clip; }
+img, canvas, video, iframe, svg { max-width: 100%; }
+button, a, input, select, textarea { touch-action: manipulation; }
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+  header .max-w-7xl > div:first-child { flex: 1 1 auto; min-width: 0; }
+  header .max-w-7xl > div:first-child img { width: 34px; height: 34px; }
+  header .max-w-7xl > div:last-child {
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  header .max-w-7xl > div:last-child > div:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  #sound-toggle-btn, #crt-toggle-btn,
+  header .max-w-7xl > div:last-child a[href*="github.com"] { display: none !important; }
+  #connection-badge { padding: 6px 8px !important; font-size: 10px !important; }
+  #connect-btn { min-height: 38px; padding: 8px 11px !important; }
+  .ruby-beta-banner { min-height: 34px; overflow: hidden; }
+  section.relative.z-10 { padding-top: 22px !important; padding-bottom: 22px !important; }
+  section.relative.z-10 > div { padding-left: 14px !important; padding-right: 14px !important; }
+  section.relative.z-10 h2 { font-size: clamp(1.55rem, 7vw, 2.25rem) !important; line-height: 1.16 !important; letter-spacing: -.025em !important; }
+  section.relative.z-10 p { font-size: 12px !important; }
+  #sim-calculator-container { max-width: min(100%, 340px); }
+  main {
+    padding: 18px 12px 28px !important;
+    gap: 22px !important;
+  }
+  main > .grid { gap: 22px !important; }
+  main > .grid > * { min-width: 0; }
+  #tab-view-catalog, #tab-view-search, #tab-view-wallpaper, #tab-view-import { min-width: 0; }
+  main [id^="tab-btn-"] { min-width: 0; min-height: 44px; padding: 9px 5px !important; font-size: 10px !important; gap: 4px !important; }
+  #category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible !important;
+    gap: 6px !important;
+  }
+  #category-filters button { min-height: 36px; padding: 7px 9px !important; }
+  #catalog-search-input { min-height: 44px; font-size: 14px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+  #catalog-list { min-width: 0; }
+  #catalog-list > *, #catalog-list article { min-width: 0; max-width: 100%; }
+  #catalog-list button { min-height: 38px; }
+  #catalog-sort { max-width: 145px; min-height: 38px; font-size: 10px !important; }
+  #quick-search-tags, #quick-themes-container { max-width: 100%; }
+  #app-details-modal, #settings-modal, #webusb-help-modal {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  #app-details-modal > div, #settings-modal > div, #webusb-help-modal > div {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 92dvh !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    padding: 16px !important;
+    box-shadow: 0 -4px 0 #101827 !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #settings-modal > div { display: flex; flex-direction: column; }
+  #settings-modal > div > :last-child { padding: 12px !important; }
+  #toast-container { left: 12px !important; right: 12px !important; bottom: 12px !important; }
+  #toast-container > * { max-width: 100%; }
+  footer { padding-left: 14px !important; padding-right: 14px !important; }
+  footer p, footer a { overflow-wrap: anywhere; }
+  input, select, textarea { max-width: 100%; font-size: 16px; }
+}
+@media (max-width: 380px) {
+  header .max-w-7xl > div:first-child .ascii-badge { display: none; }
+  #connection-text { font-size: 9px; }
+  #connect-btn { font-size: 10px !important; }
+  main { padding-left: 10px !important; padding-right: 10px !important; }
+  main [id^="tab-btn-"] { font-size: 9px !important; letter-spacing: 0 !important; }
+  #catalog-sort { max-width: 125px; }
+}
