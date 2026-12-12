@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#090f20">
+  <meta name="description" content="Convertissez un fichier NumWorks .nwa en .bin directement dans votre navigateur.">
+  <meta name="theme-color" content="#090f20">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -46,13 +48,8 @@
     }
   </script>
 
-  <!-- Google Fonts : Orbitron & Share Tech Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Liquid Glass responsive design system -->
-  <link rel="stylesheet" href="liquid-glass.css?v=1">
+  <!-- Typographie système : aucune police externe bloquante -->
+  <link rel="stylesheet" href="liquid-glass.css?v=2">
 </head>
 <body class="min-h-screen text-[#F8FAFC] bg-[#030814] flex flex-col justify-between selection:bg-[#FFD700] selection:text-black font-sans">
 
@@ -139,7 +136,7 @@
           <button id="crt-toggle-btn" class="w-8 h-8 rounded-none hover:bg-[#11264B] text-[#8EA5C8] hover:text-[#FFD700] flex items-center justify-center transition-all cursor-pointer text-xs" title="Activer / Désactiver les scanlines CRT">
             <span id="crt-icon">📺</span>
           </button>
-          <a href="https://github.com/CameleonGamer/EquaLib" target="_blank" class="w-8 h-8 rounded-none hover:bg-[#11264B] text-[#8EA5C8] hover:text-[#FFD700] flex items-center justify-center transition-all text-xs" title="GitHub">
+          <a href="https://github.com/CameleonGamer/EquaLib" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-none hover:bg-[#11264B] text-[#8EA5C8] hover:text-[#FFD700] flex items-center justify-center transition-all text-xs" title="GitHub">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
           </a>
         </div>
@@ -153,7 +150,7 @@
     
     <!-- Bannière ASCII stylisée Solaire -->
     <div class="text-center space-y-3">
-      <pre class="font-ascii text-[9px] sm:text-[11px] text-[#FFD700] font-bold leading-tight select-none opacity-90 drop-shadow-[0_0_12px_rgba(255,215,0,0.4)]">
+      <pre aria-hidden="true" class="converter-ascii-logo font-ascii text-[9px] sm:text-[11px] text-[#FFD700] font-bold leading-tight select-none opacity-90 drop-shadow-[0_0_12px_rgba(255,215,0,0.4)]">
  _   ___          __     _      _____ _   _ _  ________ _____  
 | \ | \ \        / /\   | |    |_   _| \ | | |/ /  ____|  __ \ 
 |  \| |\ \  /\  / /  \  | |      | | |  \| | ' /| |__  | |__) |
@@ -162,10 +159,10 @@
 |_| \_|   \/  \/_/    \_\______|_____|_| \_|_|\_\______|_|  \_\
       </pre>
       <h1 class="text-2xl sm:text-3xl font-heading font-black text-white tracking-wider uppercase text-glow-gold">
-        Convertisseur Officiel <span class="text-[#00E5FF] text-glow-cyan">.nwa</span> vers <span class="text-[#FFD700] text-glow-gold">.bin</span>
+        Convertir un fichier <span class="text-[#00E5FF] text-glow-cyan">.nwa</span> en <span class="text-[#FFD700] text-glow-gold">.bin</span>
       </h1>
       <p class="text-xs sm:text-sm text-[#8EA5C8] max-w-2xl mx-auto font-mono">
-        &gt;_ Transformez n'importe quel objet ELF relogeable NumWorks EADK (<code class="text-[#00E5FF] font-mono">.nwa</code>) en binaire exécutable plat (<code class="text-[#FFD700] font-mono">.bin</code>) prêt à tourner à <strong>60 FPS</strong> sur votre calculatrice !
+        Sélectionnez votre fichier .nwa. EquaLib prépare un fichier .bin compatible avec votre calculatrice, directement dans votre navigateur.
       </p>
     </div>
 
@@ -173,15 +170,15 @@
     <div class="ascii-box p-6 sm:p-8 space-y-6">
       
       <!-- Zone Drag & Drop -->
-      <div id="drop-zone" class="border-2 border-dashed border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] hover:bg-[#09152B] p-8 rounded-none text-center cursor-pointer transition-all shadow-[4px_4px_0px_#01040A] group">
-        <input type="file" id="nwa-input" class="hidden" accept=".nwa" />
+      <div id="drop-zone" role="button" tabindex="0" aria-label="Choisir ou déposer un fichier .nwa" aria-describedby="drop-zone-help" class="border-2 border-dashed border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] hover:bg-[#09152B] p-8 rounded-none text-center cursor-pointer transition-all shadow-[4px_4px_0px_#01040A] group">
+        <input type="file" id="nwa-input" class="hidden" accept=".nwa" aria-label="Choisir un fichier NumWorks .nwa" />
         <div class="w-16 h-16 mx-auto rounded-none bg-[#09152B] group-hover:bg-[#11264B] group-hover:scale-105 flex items-center justify-center text-[#FFD700] text-3xl transition-all mb-3 border-2 border-[#1B3B6F] group-hover:border-[#FFD700] shadow-[2px_2px_0px_#01040A]">
           📥
         </div>
         <p class="text-base font-heading font-bold text-white group-hover:text-[#FFD700] transition-colors uppercase tracking-wide">
           Glissez-déposez votre fichier <span class="font-mono text-[#00E5FF] bg-[#09152B] px-2 py-0.5 rounded-none border border-[#1B3B6F]">.nwa</span> ici
         </p>
-        <p class="text-xs text-[#8EA5C8] font-mono mt-1">&gt;_ Ou cliquez pour parcourir vos fichiers depuis votre ordinateur</p>
+        <p id="drop-zone-help" class="text-sm text-[#A9B5CE] font-mono mt-2">Déposez votre fichier ici ou appuyez sur Entrée pour le sélectionner.</p>
       </div>
 
       <!-- Carte d'inspection des Métadonnées ELF (initialement masquée) -->
@@ -422,7 +419,15 @@
         }
       });
 
-      dropZone.addEventListener('click', () => nwaInput.click());
+      dropZone.addEventListener('click', (event) => {
+        if (event.target !== nwaInput) nwaInput.click();
+      });
+      dropZone.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          nwaInput.click();
+        }
+      });
       nwaInput.addEventListener('change', () => {
         if (nwaInput.files.length > 0) {
           loadFile(nwaInput.files[0]);

@@ -1871,6 +1871,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const simMobileToggle = document.getElementById('sim-mobile-toggle');
   const simMobileToggleText = document.getElementById('sim-mobile-toggle-text');
   if (simMobileToggle && simCalculatorContainer) {
+    // Sur téléphone, le catalogue doit rester visible sans faire défiler le simulateur.
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      simCalculatorContainer.classList.add('hidden');
+      simMobileToggle.setAttribute('aria-expanded', 'false');
+      if (simMobileToggleText) simMobileToggleText.textContent = 'Afficher le Simulateur Virtuel';
+    }
     simMobileToggle.addEventListener('click', () => {
       const isHidden = simCalculatorContainer.classList.contains('hidden');
       if (isHidden) {
