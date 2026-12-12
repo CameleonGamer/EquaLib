@@ -204,6 +204,8 @@ class EquaLibBundler {
 
       if (hasNativeBytes) {
         appType = 13; // Exécutable natif ARM EADK (.bin ou .nwa réel fourni dans app.data, ex: NumPlay)
+      } else if (appIdLower === 'rayman' || appNameLower.includes('rayman')) {
+        appType = 22; // Rayman Legends fan-game natif C
       } else if (appIdLower === 'mariokart' || appIdLower.includes('mario') || appNameLower.includes('mario')) {
         appType = 1; // Super Mario Kart 3D natif C (issu de MathDS)
       } else if (appIdLower === 'periodique' || appIdLower.includes('periodique')) {

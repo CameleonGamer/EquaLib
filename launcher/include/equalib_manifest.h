@@ -27,6 +27,7 @@
 #define APP_TYPE_PUISSANCE4  19
 #define APP_TYPE_MORPION     20
 #define APP_TYPE_FNAF        21
+#define APP_TYPE_RAYMAN      22
 
 #define MAX_MANIFEST_APPS 24
 

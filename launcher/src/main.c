@@ -1437,6 +1437,7 @@ int main(int argc, char* argv[]) {
 
 #ifndef EQUALIB_SLIM
             if (type == APP_TYPE_MARIOKART) run_mariokart_app();
+            else if (type == APP_TYPE_RAYMAN) run_rayman_app();
             else
 #else
             if (0) {}
