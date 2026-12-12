@@ -43,11 +43,54 @@ static void draw_hero(int x,int y,bool glide,int facing,int punch) {
 static void draw_scene(int cam,int px,int py,int score,int lives,int glide,int facing,int punch,
                        const rect_t *plats,int nplats,const int *lumx,const int *lumy,const bool *got,
                        const int *ex,const int *ey,const bool *alive) {
-  fill(0,0,320,240,SKY);
-  for(int i=0;i<5;i++){int cx=(i*91-cam/3)%390; if(cx<0)cx+=390; fill(cx,48+(i%3)*15,36,7,WHITE);fill(cx+8,41+(i%3)*15,20,7,WHITE);}
-  fill(0,GROUND,320,32,DARK); fill(0,GROUND,320,4,GREEN);
-  for(int i=0;i<nplats;i++){int x=plats[i].x-cam;fill(x,plats[i].y,plats[i].w,plats[i].h,0x9D0F);fill(x,plats[i].y,plats[i].w,3,GOLD);}
-  for(int i=0;i<MAX_LUMS;i++) if(!got[i]){int x=lumx[i]-cam;fill(x+3,lumy[i],4,12,GOLD);fill(x,lumy[i]+4,10,4,WHITE);}
+  /* Ciel en dégradé par bandes et collines lointaines en parallaxe. */
+  fill(0,0,320,240,0x4D7F);
+  fill(0,24,320,36,0x5E9F);
+  fill(0,60,320,36,0x6F1F);
+  for(int i=0;i<7;i++){
+    int cx=(i*67-cam/5)%390; if(cx<0)cx+=390;
+    fill(cx,105+(i%3)*9,48,30,0x2D6B);
+    fill(cx+8,96+(i%3)*9,34,26,0x3E0E);
+    fill(cx+15,91+(i%3)*9,18,18,0x4EAF);
+  }
+  /* Cimes, lianes et feuillages au premier plan. */
+  for(int i=0;i<10;i++){
+    int x=(i*43-cam/2)%370; if(x<0)x+=370;
+    fill(x,135+(i%3)*8,24,22,0x2D66);
+    fill(x+5,128+(i%3)*8,18,18,0x45A6);
+    fill(x+9,124+(i%3)*8,8,12,0x6E8D);
+    fill(x+2,151+(i%3)*8,3,12,0x1B44);
+  }
+  /* Sol mousseux : strates, racines et petites touffes. */
+  fill(0,GROUND,320,32,0x18C3);
+  fill(0,GROUND,320,5,0x45A6);
+  fill(0,GROUND+5,320,3,0x2D66);
+  for(int i=0;i<42;i++){
+    int x=(i*29-cam)%330; if(x<0)x+=330;
+    int y=GROUND+9+(i%4)*5;
+    fill(x,y,5+(i%3)*2,2,(i%2)?0x3D87:0x25A5);
+    if(i%4==0) fill(x+2,y-3,2,4,0x6E8D);
+  }
+  for(int i=0;i<nplats;i++){
+    int x=plats[i].x-cam;
+    fill(x,plats[i].y,plats[i].w,plats[i].h,0x8B2D);
+    fill(x,plats[i].y,plats[i].w,3,0xB6F2);
+    fill(x,plats[i].y+3,plats[i].w,2,0x6A0B);
+    for(int j=0;j<plats[i].w/13;j++){
+      fill(x+4+j*13,plats[i].y+5,5,2,0xA34F);
+      if((j%2)==0) fill(x+8+j*13,plats[i].y+3,2,2,0xC692);
+    }
+    /* petites pousses sur le bord des plateformes */
+    fill(x+8,plats[i].y-4,2,4,0x45A6);
+    fill(x+5,plats[i].y-5,4,2,0x6E8D);
+  }
+  for(int i=0;i<MAX_LUMS;i++) if(!got[i]){
+    int x=lumx[i]-cam, pulse=(score+i)%3;
+    fill(x-2,lumy[i]+3,14,7,0xFE60);
+    fill(x+3,lumy[i]-2-pulse,4,16+pulse,0xFFE0);
+    fill(x,lumy[i]+4,10,4,WHITE);
+    fill(x+4,lumy[i]+1,2,2,0xFFFF);
+  }
   for(int i=0;i<MAX_ENEMIES;i++) if(alive[i]){int x=ex[i]-cam;fill(x,ey[i]+4,18,14,RED);fill(x+3,ey[i],12,8,BLACK);fill(x+5,ey[i]+2,3,3,WHITE);fill(x+12,ey[i]+2,3,3,WHITE);}
   draw_hero(px-cam,py,glide,facing,punch);
   fill(0,0,320,22,0xFE60); text("RAYMAN  |  FORET DES LUMS",6,5,BLACK,0xFE60);
