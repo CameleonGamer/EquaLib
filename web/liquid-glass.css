@@ -1,0 +1,531 @@
+/* EquaLib — Liquid Glass design system
+   A complete responsive visual layer. Existing application IDs and scripts remain intact. */
+:root {
+  color-scheme: dark;
+  --eq-bg: #070b18;
+  --eq-bg-2: #10172b;
+  --eq-glass: rgba(25, 34, 59, .58);
+  --eq-glass-strong: rgba(25, 37, 67, .78);
+  --eq-glass-soft: rgba(255,255,255,.055);
+  --eq-line: rgba(190, 211, 255, .16);
+  --eq-line-bright: rgba(194, 221, 255, .32);
+  --eq-text: #f4f7ff;
+  --eq-muted: #a9b5ce;
+  --eq-blue: #83b7ff;
+  --eq-cyan: #7de8f2;
+  --eq-violet: #b7a0ff;
+  --eq-accent: #d7c7ff;
+  --eq-radius: 22px;
+  --eq-shadow: 0 24px 70px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.13);
+}
+* { box-sizing: border-box; }
+html { min-width: 320px; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body {
+  min-width: 320px;
+  overflow-x: clip;
+  color: var(--eq-text) !important;
+  background:
+    radial-gradient(ellipse at 12% 2%, rgba(84,118,214,.28), transparent 34rem),
+    radial-gradient(ellipse at 88% 18%, rgba(141,104,224,.22), transparent 32rem),
+    radial-gradient(ellipse at 52% 72%, rgba(46,156,185,.12), transparent 42rem),
+    linear-gradient(145deg, #080d1b 0%, #11182b 48%, #080d1b 100%) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif !important;
+  letter-spacing: -.012em;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(127,168,255,.10), transparent 28%),
+    radial-gradient(circle at 80% 65%, rgba(174,142,255,.10), transparent 26%);
+}
+::selection { background: rgba(155,190,255,.5); color: #fff; }
+img, video, canvas, iframe, svg { max-width: 100%; }
+a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:where(a,button,input,select,textarea):focus-visible {
+  outline: 2px solid var(--eq-cyan) !important;
+  outline-offset: 3px;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .48; cursor: not-allowed; }
+
+/* Remove the previous retro/synthwave visual language completely. */
+.crt-scanlines, .crt-vignette, .solar-perspective-grid, .solar-horizon-line,
+.solar-ambient-orb, .cursor-glow { display: none !important; }
+#math-canvas { opacity: .18; mix-blend-mode: screen; }
+
+/* Frosted-glass primitives */
+header, .ruby-beta-banner, main, footer { position: relative; }
+header {
+  z-index: 50;
+  background: rgba(10,15,30,.68) !important;
+  border: 1px solid rgba(208,225,255,.13) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 16px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  backdrop-filter: blur(28px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%) !important;
+}
+header .max-w-7xl { min-height: 72px; }
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 5px !important;
+  padding: 5px !important;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.055) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10) !important;
+  backdrop-filter: blur(18px);
+}
+header nav a, header nav button {
+  min-height: 38px;
+  padding: 8px 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: #c9d5ec !important;
+  font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: 0 !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease !important;
+}
+header nav a:hover, header nav button:hover,
+header nav a.bg-\[\#162E56\] {
+  color: #fff !important;
+  background: rgba(158,190,255,.17) !important;
+  border-color: rgba(190,211,255,.20) !important;
+}
+header .ascii-badge { border-radius: 999px !important; }
+header #connection-badge {
+  border: 1px solid var(--eq-line-bright) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.075) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important;
+  color: #eaf1ff !important;
+}
+header #connect-btn {
+  min-height: 40px;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg,#d9e7ff,#a9c8ff) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  color: #14213d !important;
+  box-shadow: 0 8px 24px rgba(113,157,255,.22), inset 0 1px 0 #fff !important;
+  font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+header #connect-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+header #settings-modal-btn, header #help-modal-btn, header #nav-guide-mobile-btn,
+header #sound-toggle-btn, header #crt-toggle-btn {
+  border-radius: 50% !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+}
+header #settings-modal-btn:hover, header #help-modal-btn:hover,
+header #nav-guide-mobile-btn:hover { background: rgba(255,255,255,.12) !important; }
+
+/* The ticker becomes a quiet status ribbon instead of a neon marquee. */
+.ruby-beta-banner {
+  margin: 12px auto 0;
+  width: min(96%, 1440px);
+  overflow: hidden;
+  border: 1px solid rgba(190,211,255,.16) !important;
+  border-radius: 14px;
+  color: #cbd9f4 !important;
+  background: rgba(255,255,255,.055) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.ruby-beta-marquee-track { animation-duration: 55s !important; }
+.ruby-beta-badge {
+  border-radius: 999px !important;
+  background: rgba(139,177,255,.16) !important;
+  border: 1px solid rgba(177,204,255,.2) !important;
+  color: #dce8ff !important;
+}
+.ruby-beta-text-main, .ruby-beta-text-sub { color: #b9c7e1 !important; }
+
+/* Hero / calculator */
+body > section.relative.z-10 {
+  margin: 18px auto 0;
+  width: min(96%, 1440px);
+  overflow: hidden;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(118,157,255,.19), transparent 42%),
+    radial-gradient(ellipse at 90% 95%, rgba(163,132,255,.18), transparent 40%),
+    linear-gradient(135deg, rgba(255,255,255,.105), rgba(255,255,255,.025)) !important;
+  box-shadow: var(--eq-shadow) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+}
+body > section.relative.z-10 > div { padding-top: clamp(24px,4vw,54px); padding-bottom: clamp(24px,4vw,54px); }
+body > section.relative.z-10 h2 {
+  color: #f5f7ff !important;
+  font: 750 clamp(2rem,4.2vw,3.8rem)/1.08 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif !important;
+  letter-spacing: -.055em !important;
+  text-transform: none !important;
+}
+body > section.relative.z-10 h2 span {
+  background: linear-gradient(100deg,#a9d8ff 0%,#c6b5ff 55%,#f0d7ff 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+}
+body > section.relative.z-10 p {
+  color: #b9c5dc !important;
+  font: 400 clamp(13px,1.1vw,15px)/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+body > section.relative.z-10 strong { color: #e1eaff !important; }
+body > section.relative.z-10 .font-mono,
+body > section.relative.z-10 .font-orbitron,
+body > section.relative.z-10 .font-ascii { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; }
+body > section.relative.z-10 .inline-flex.gap-2,
+body > section.relative.z-10 .pt-1 > span {
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.065) !important;
+  color: #d9e4fa !important;
+  box-shadow: none !important;
+  padding: 8px 13px !important;
+  letter-spacing: 0 !important;
+}
+body > section.relative.z-10 .grid.grid-cols-1.sm\:grid-cols-3 > div {
+  min-height: 108px;
+  padding: 17px !important;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.055) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+body > section.relative.z-10 .grid.grid-cols-1.sm\:grid-cols-3 > div p { font-size: 12px !important; }
+#sim-mobile-toggle {
+  border: 1px solid var(--eq-line-bright) !important;
+  border-radius: 999px !important;
+  color: #eaf1ff !important;
+  background: rgba(255,255,255,.08) !important;
+  box-shadow: none !important;
+}
+#sim-calculator-container {
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 30px !important;
+  padding: 12px !important;
+  background: linear-gradient(145deg,#f8fbff,#cbd6e8) !important;
+  box-shadow: 0 30px 60px rgba(0,0,0,.38), inset 0 1px 0 #fff !important;
+}
+#sim-calculator-container > div { border-radius: 22px !important; }
+
+/* Quick controls and all working areas */
+body > section.relative.z-20 { margin-top: 18px !important; }
+body > section.relative.z-20 > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 22px !important;
+  padding: 14px !important;
+  background: var(--eq-glass) !important;
+  box-shadow: var(--eq-shadow) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+}
+#quick-themes-container { flex-wrap: wrap; overflow: visible !important; }
+.quick-theme-pill, #quick-view-gallery-btn, #quick-view-list-btn, #quick-settings-btn {
+  border-radius: 999px !important;
+  border: 1px solid var(--eq-line) !important;
+  background: rgba(255,255,255,.07) !important;
+  color: #dbe6fa !important;
+  box-shadow: none !important;
+  padding: 9px 14px !important;
+  font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+.quick-theme-pill:hover, #quick-view-gallery-btn:hover, #quick-view-list-btn:hover,
+#quick-settings-btn:hover { background: rgba(255,255,255,.14) !important; }
+#quick-settings-btn { background: linear-gradient(135deg,#d8e6ff,#b9caff) !important; color: #14213d !important; }
+
+/* Main workspace */
+main {
+  padding-top: clamp(26px,4vw,52px) !important;
+  padding-bottom: 60px !important;
+}
+main > .grid { gap: 24px !important; }
+main > .grid > div { min-width: 0; }
+main h3, main h4 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+}
+main p, main label, main .font-mono, main .font-orbitron,
+main .font-heading, main .font-ascii { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; letter-spacing: 0 !important; }
+main .text-glow-gold, main .text-glow-cyan, main .text-glow-purple { text-shadow: none !important; }
+main .bg-\[\#09152B\], main .bg-\[\#030814\], main .bg-\[\#050B14\],
+main .bg-\[\#0D1B36\], main .bg-\[\#11264B\], main .bg-\[\#162E56\] {
+  background: var(--eq-glass) !important;
+}
+main .border-\[\#1B3B6F\], main .border-\[\#1E3A68\],
+main .border-\[\#11264B\], main .border-\[\#29456f\] {
+  border-color: var(--eq-line) !important;
+}
+main > .grid > div > div,
+main #tab-view-catalog > div:first-child,
+main #tab-view-search > div,
+main #tab-view-import > div,
+main #tab-view-wallpaper > div {
+  border-radius: 20px !important;
+}
+main #tab-btn-catalog, main #tab-btn-search, main #tab-btn-wallpaper, main #tab-btn-import {
+  min-height: 44px;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  color: #c2cde3 !important;
+  font: 650 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+main #tab-btn-catalog.bg-\[\#FFD700\], main [id^="tab-btn-"].bg-\[\#FFD700\] {
+  background: linear-gradient(135deg,#d9e8ff,#b9ccff) !important;
+  color: #17213a !important;
+  border-color: rgba(255,255,255,.65) !important;
+}
+#category-filters { flex-wrap: wrap; overflow: visible !important; }
+#category-filters button {
+  min-height: 36px;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.055) !important;
+  color: #c7d4ec !important;
+  box-shadow: none !important;
+  font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+#category-filters button.active {
+  background: rgba(153,190,255,.24) !important;
+  border-color: rgba(175,207,255,.46) !important;
+  color: #fff !important;
+}
+#catalog-search-input, #catalog-sort, main input, main select, main textarea {
+  min-height: 42px;
+  border: 1px solid var(--eq-line-bright) !important;
+  border-radius: 14px !important;
+  background: rgba(6,12,26,.62) !important;
+  color: #f2f6ff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055) !important;
+  font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+#catalog-search-input::placeholder, main input::placeholder, main textarea::placeholder { color: #8796b3 !important; }
+#catalog-list { gap: 12px !important; }
+#catalog-list > *, #catalog-list article, #catalog-list [class*="card"],
+.sim-gallery-card {
+  min-width: 0;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 19px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035)) !important;
+  color: #eef3ff !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.11) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease !important;
+}
+#catalog-list > *:hover, #catalog-list article:hover, .sim-gallery-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(173,204,255,.42) !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.055)) !important;
+}
+#catalog-list :is(h1,h2,h3,h4,p,span,label) { color: inherit; }
+#catalog-list button, main button:not(#sim-dpad-up):not(#sim-dpad-down):not(#sim-dpad-left):not(#sim-dpad-right):not(#sim-dpad-ok) {
+  border-radius: 13px;
+}
+main button.btn-cyber-gold, .btn-cyber-gold {
+  min-height: 40px;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg,#d9e8ff,#a9c6ff) !important;
+  color: #17213a !important;
+  box-shadow: 0 8px 22px rgba(113,157,255,.22), inset 0 1px 0 #fff !important;
+  text-shadow: none !important;
+}
+#app-details-modal, #settings-modal, #webusb-help-modal {
+  background: rgba(3,7,18,.64) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+#app-details-modal > div, #settings-modal > div, #webusb-help-modal > div {
+  border: 1px solid var(--eq-line-bright) !important;
+  border-radius: 24px !important;
+  background: rgba(17,25,46,.92) !important;
+  color: var(--eq-text) !important;
+  box-shadow: 0 30px 90px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  backdrop-filter: blur(30px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(150%) !important;
+}
+#app-details-modal :is(h3,h4,p,span), #settings-modal :is(h3,h4,p,span,label) { color: inherit; }
+#toast-container > * {
+  border: 1px solid var(--eq-line-bright) !important;
+  border-radius: 16px !important;
+  background: rgba(18,28,51,.88) !important;
+  color: #f4f7ff !important;
+  box-shadow: 0 16px 44px rgba(0,0,0,.35) !important;
+  backdrop-filter: blur(24px) !important;
+}
+footer {
+  margin-top: auto;
+  border-top: 1px solid var(--eq-line) !important;
+  border-radius: 24px 24px 0 0;
+  background: rgba(9,14,28,.58) !important;
+  color: #aab8d2 !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+footer :is(a,p,span) { color: inherit !important; }
+
+/* Converter and secondary pages inherit the same glass language. */
+body > .max-w-7xl, body main > .max-w-7xl,
+body .converter-card, body [class*="drop-zone"], body [class*="upload"] {
+  border-radius: 22px;
+}
+body > .max-w-7xl > .bg-\[\#09152B\], body > .max-w-7xl > .bg-\[\#0D1B36\] {
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 22px !important;
+  background: var(--eq-glass) !important;
+  box-shadow: var(--eq-shadow) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+}
+
+/* Real mobile layout: compact masthead, visible scrollable nav, stacked workspace. */
+@media (max-width: 767px) {
+  html { scroll-padding-top: 8rem; }
+  header {
+    width: 100%;
+    border-radius: 0 0 18px 18px;
+  }
+  header .max-w-7xl {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px 10px !important;
+    height: auto !important;
+    min-height: 0;
+    padding: 10px 12px 9px !important;
+  }
+  header .max-w-7xl > div:first-child { flex: 1 1 42%; min-width: 0; }
+  header .max-w-7xl > div:last-child {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  header nav, header nav.hidden {
+    display: flex !important;
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    white-space: nowrap;
+    justify-content: flex-start;
+    padding: 4px !important;
+    border-radius: 16px !important;
+  }
+  header nav::-webkit-scrollbar { display: none; }
+  header nav a, header nav button { flex: 0 0 auto; min-height: 38px; padding: 8px 11px !important; }
+  #sound-toggle-btn, #crt-toggle-btn,
+  header .max-w-7xl > div:last-child a[href*="github.com"] { display: none !important; }
+  #connection-badge { min-width: 0; padding: 7px 10px !important; font-size: 10px !important; }
+  #connect-btn { min-height: 40px; padding: 9px 13px !important; }
+  .ruby-beta-banner { width: calc(100% - 20px); margin-top: 10px; border-radius: 12px; }
+  .ruby-beta-marquee-track { animation-duration: 70s !important; }
+  body > section.relative.z-10 {
+    width: calc(100% - 20px);
+    margin-top: 12px;
+    border-radius: 22px;
+  }
+  body > section.relative.z-10 > div { padding: 25px 16px !important; }
+  body > section.relative.z-10 > div > .grid { gap: 22px !important; }
+  body > section.relative.z-10 h2 { font-size: clamp(30px,8vw,42px) !important; line-height: 1.06 !important; }
+  body > section.relative.z-10 p { font-size: 13px !important; line-height: 1.65 !important; }
+  body > section.relative.z-10 .pt-1 { gap: 7px !important; }
+  body > section.relative.z-10 .pt-1 > span { font-size: 11px !important; padding: 7px 10px !important; }
+  body > section.relative.z-10 .grid.grid-cols-1.sm\:grid-cols-3 { grid-template-columns: 1fr !important; gap: 9px !important; }
+  body > section.relative.z-10 .grid.grid-cols-1.sm\:grid-cols-3 > div { min-height: 0; padding: 13px !important; }
+  #sim-calculator-container { width: 100%; max-width: 340px; margin-inline: auto; }
+  body > section.relative.z-20 { width: calc(100% - 20px); padding: 0 !important; margin: 14px auto 0 !important; }
+  body > section.relative.z-20 > div { border-radius: 18px !important; padding: 12px !important; }
+  #quick-themes-container { flex-wrap: nowrap; overflow-x: auto !important; padding-bottom: 5px; }
+  .quick-theme-pill { flex: 0 0 auto; }
+  main {
+    width: 100% !important;
+    padding: 24px 12px 42px !important;
+    gap: 20px !important;
+  }
+  main > .grid { grid-template-columns: minmax(0,1fr) !important; gap: 20px !important; }
+  main > .grid > div { width: 100%; min-width: 0; }
+  main [id^="tab-btn-"] {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 5px !important;
+    font-size: 10px !important;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  main #tab-btn-wallpaper span:last-child { display: none; }
+  #category-filters { display: flex; flex-wrap: wrap; gap: 7px !important; }
+  #category-filters button { min-height: 38px; padding: 8px 11px !important; }
+  #catalog-search-input { min-height: 48px; font-size: 16px !important; padding: 12px 40px !important; }
+  #catalog-list { min-width: 0; }
+  #catalog-list > *, #catalog-list article { max-width: 100%; min-width: 0; }
+  #catalog-sort { max-width: 145px; min-height: 40px; font-size: 12px !important; }
+  #catalog-list button { min-height: 40px; }
+  #app-details-modal, #settings-modal, #webusb-help-modal {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  #app-details-modal > div, #settings-modal > div, #webusb-help-modal > div {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: min(92dvh, 850px) !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-bottom: 0 !important;
+    padding: 18px !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #settings-modal > div { display: flex; flex-direction: column; }
+  #toast-container { left: 12px !important; right: 12px !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; }
+  #toast-container > * { max-width: 100%; }
+  footer { padding: 24px 14px calc(24px + env(safe-area-inset-bottom)) !important; }
+  footer p, footer a { overflow-wrap: anywhere; }
+  input, select, textarea { max-width: 100%; font-size: 16px !important; }
+}
+@media (max-width: 380px) {
+  header .max-w-7xl > div:first-child .ascii-badge { display: none; }
+  #connection-text { font-size: 9px; }
+  #connect-btn { font-size: 10px !important; }
+  main { padding-inline: 9px !important; }
+  main [id^="tab-btn-"] { font-size: 9px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@supports not ((backdrop-filter: blur(1px))) {
+  header, body > section.relative.z-10, body > section.relative.z-20 > div,
+  #catalog-list > *, #app-details-modal > div, #settings-modal > div {
+    background: rgba(17,25,46,.96) !important;
+  }
+}
