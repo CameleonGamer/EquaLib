@@ -624,3 +624,25 @@ main { scroll-margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
   .eq-primary-action, .eq-secondary-action, #catalog-list > * { transition: none !important; }
 }
+
+/* Refined hero typography and catalogue hierarchy */
+body > section.relative.z-10 h1 {
+  color: #f5f7ff !important;
+  font: 750 clamp(2.15rem,4.2vw,3.8rem)/1.08 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.055em !important;
+  text-transform: none !important;
+}
+body > section.relative.z-10 h1 span {
+  background: linear-gradient(100deg,#a9d8ff 0%,#c6b5ff 55%,#f0d7ff 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+}
+#catalogue > .grid > div:first-child > div:first-child h2 { letter-spacing: -.035em; }
+#catalogue > .grid > div:first-child > div:first-child p { color: #a9b5ce; }
+@media (max-width: 767px) {
+  #sim-mobile-toggle { min-height: 46px; }
+  #sim-calculator-container { margin-top: 8px; }
+  #catalogue { scroll-margin-top: 16px; }
+}
