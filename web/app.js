@@ -5,6 +5,15 @@
 
 // Guide des touches et astuces de chaque application sur NumWorks N0120
 const APP_DETAILS_MAP = {
+  'rayman': {
+    controls: [
+      { key: 'Flèches Gauche / Droite', desc: 'Se déplacer dans le niveau' },
+      { key: 'OK ou Flèche Haut', desc: 'Sauter ; maintenir pour planer' },
+      { key: 'Shift ou Var', desc: 'Lancer un coup de poing' },
+      { key: 'Back', desc: 'Quitter vers le Hub EquaLib' }
+    ],
+    tips: 'Traverse la Forêt des Lums, collecte les Lums et évite les ennemis. Fangame non officiel avec graphismes originaux.'
+  },
   'mariokart': {
     controls: [
       { key: 'Flèches Gauche / Droite', desc: 'Braquer et diriger le kart' },
