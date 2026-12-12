@@ -1494,5 +1494,17 @@
     "color": "#D89645",
     "recommended": false,
     "bin_kb": 102
+  },
+  {
+    "id": "rayman",
+    "name": "Rayman Legends – NumWorks Edition",
+    "author": "EquaLib Arcade",
+    "version": "0.1",
+    "size_kb": 45,
+    "category": "Jeux / Plateforme",
+    "description": "Fangame non officiel : traverse la Forêt des Lums, saute, plane, frappe les ennemis et collecte les Lums.",
+    "icon_initial": "🌀",
+    "color": "#F59E0B",
+    "recommended": true
   }
 ]
