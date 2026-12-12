@@ -1,0 +1,103 @@
+/* EquaLib — premium visual refresh
+   Additive skin: keeps existing markup, IDs, event handlers and application logic intact. */
+:root {
+  --eq-bg: #070b16;
+  --eq-panel: rgba(15, 23, 42, .78);
+  --eq-panel-strong: rgba(18, 30, 55, .94);
+  --eq-line: rgba(148, 163, 184, .16);
+  --eq-gold: #f7c948;
+  --eq-cyan: #62d9f5;
+  --eq-muted: #9aabc5;
+  --eq-radius: 18px;
+}
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 12% 4%, rgba(35, 91, 150, .20), transparent 34rem),
+    radial-gradient(ellipse at 88% 18%, rgba(132, 72, 179, .13), transparent 32rem),
+    linear-gradient(160deg, #080d1a 0%, #050914 58%, #0a1020 100%) !important;
+  color: #eef4ff;
+  letter-spacing: .005em;
+}
+::selection { background: rgba(247, 201, 72, .35); color: #fff; }
+a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, a, input, select { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--eq-cyan); outline-offset: 3px;
+}
+header {
+  background: rgba(8, 15, 30, .82) !important;
+  border-top: 1px solid rgba(247, 201, 72, .55) !important;
+  border-bottom: 1px solid var(--eq-line) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.22) !important;
+  backdrop-filter: blur(22px) saturate(145%) !important;
+}
+header nav {
+  background: rgba(4, 9, 20, .72) !important;
+  border-color: var(--eq-line) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+}
+header nav a, header nav button { border-radius: 999px !important; }
+.ruby-beta-banner {
+  background: linear-gradient(90deg, rgba(247,201,72,.13), rgba(98,217,245,.10), rgba(247,201,72,.13));
+  border-bottom: 1px solid rgba(247,201,72,.22);
+}
+.solar-perspective-grid { opacity: .20; }
+.solar-horizon-line { opacity: .35; }
+.solar-ambient-orb { opacity: .45; filter: blur(28px); }
+.cursor-glow { opacity: .24; }
+#tab-view-catalog, #tab-view-home, #tab-view-studio, #tab-view-settings {
+  animation: eq-enter .38s cubic-bezier(.2,.7,.2,1) both;
+}
+#catalog-list { gap: 16px !important; }
+#catalog-list > *, #catalog-list article, .sim-gallery-card {
+  border: 1px solid var(--eq-line) !important;
+  border-radius: var(--eq-radius) !important;
+  background: linear-gradient(145deg, rgba(22,35,61,.88), rgba(9,16,31,.94)) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.20), inset 0 1px rgba(255,255,255,.035) !important;
+  overflow: hidden;
+}
+#catalog-list > *:hover, #catalog-list article:hover, .sim-gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(247,201,72,.48) !important;
+  box-shadow: 0 18px 38px rgba(0,0,0,.30), 0 0 24px rgba(247,201,72,.07) !important;
+}
+#category-filters button, [id^="tab-btn-"] {
+  border-radius: 999px !important;
+}
+#catalog-search-input, #catalog-sort, input, select, textarea {
+  border-radius: 12px !important;
+}
+#app-details-modal > div, [role="dialog"] > div {
+  border-radius: 22px !important;
+  border: 1px solid rgba(148,163,184,.22) !important;
+  box-shadow: 0 28px 90px rgba(0,0,0,.55) !important;
+}
+button:not(:disabled):active { transform: translateY(1px) scale(.985); }
+button:disabled { cursor: not-allowed; opacity: .55; }
+.btn-cyber-gold {
+  border-radius: 12px !important;
+  background: linear-gradient(110deg, #f8d66d, #f5ad32) !important;
+  color: #111827 !important;
+  box-shadow: 0 8px 22px rgba(247,201,72,.16) !important;
+}
+.btn-cyber-gold:hover { box-shadow: 0 10px 28px rgba(247,201,72,.28) !important; filter: brightness(1.06); }
+#toast-container > * {
+  border: 1px solid rgba(148,163,184,.22) !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(0,0,0,.3);
+}
+footer { border-color: var(--eq-line) !important; }
+img { image-rendering: auto; }
+@keyframes eq-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 767px) {
+  header .max-w-7xl { min-height: 60px; height: auto !important; padding-top: 9px; padding-bottom: 9px; }
+  #catalog-list { gap: 11px !important; }
+  #catalog-list > *, #catalog-list article { border-radius: 15px !important; }
+  .ruby-beta-banner { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
