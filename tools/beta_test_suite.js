@@ -1756,8 +1756,10 @@ describe('7. Compilation et Validité Syntaxique des Jeux Python (.NWS)', () => 
       assert(fs.existsSync('web/assets/icons/rayman.png'), 'rayman.png doit exister');
       assert(fs.existsSync('web/assets/rayman/atlas.png'), 'atlas.png doit exister');
       const atlas = JSON.parse(fs.readFileSync('web/assets/rayman/atlas.json', 'utf8'));
-      assert.strictEqual(Object.keys(atlas.sprites).length, 117, '117 sprites attendus dans atlas.json');
-      assert(fs.readFileSync('launcher/include/rayman_icon_data.h', 'utf8').includes('s_icon_rayman_rgb[400]'), 'Icône Hub Rayman 20x20 requise');
+      assert.strictEqual(Object.keys(atlas.sprites).length, 124, '124 sprites attendus dans atlas.json');
+      const iconHeader = fs.readFileSync('launcher/include/rayman_icon_data.h', 'utf8');
+      assert(iconHeader.includes('s_icon_rayman_rgb[400]'), 'Icône Hub Rayman 20x20 RGB requise');
+      assert(iconHeader.includes('s_icon_rayman_mask[50]'), 'Masque Hub Rayman bit-packed 50 octets requis');
     });
 
     await itAsync('RaymanLegends.nwa se lie proprement via nwa_linker.js sur N0120_58, N0115 et N0110', async () => {
@@ -1791,7 +1793,7 @@ describe('7. Compilation et Validité Syntaxique des Jeux Python (.NWS)', () => 
           const flashPtr = buf.readUInt32LE(dOff + eOff + 0x38);
           assert(ramStart >= cfg.expectRamMin && ramStart < cfg.expectRamMax, `RAM Rayman invalide sur ${cfg.targetModel}: 0x${ramStart.toString(16)}`);
           assert(flashPtr >= cfg.flashAddress && flashPtr < 0x90800000, `Flash Rayman invalide sur ${cfg.targetModel}: 0x${flashPtr.toString(16)}`);
-          assert(buf.length < 220000, `Pack Slim + Rayman doit rester compact (< 220 Ko), reçu ${buf.length}`);
+          assert(buf.length < 300000, `Pack Slim + Rayman doit rester compact (< 300 Ko), reçu ${buf.length}`);
         }
       } finally {
         global.EquaLibLinker = prevLinker;

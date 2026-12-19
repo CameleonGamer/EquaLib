@@ -5533,13 +5533,13 @@ class NumWorksSimulator {
     }
     this.title.textContent = 'Rayman Legends';
     this.topbar.style.backgroundColor = '#F59E0B';
-    this.content.innerHTML = `<canvas id="sim-rayman-canvas" width="320" height="240" class="w-full h-full block bg-[#18122E]" style="image-rendering: pixelated;"></canvas>`;
+    this.content.innerHTML = `<canvas id="sim-rayman-canvas" width="640" height="480" class="w-full h-full block bg-[#140F26]"></canvas>`;
     const canvas = document.getElementById('sim-rayman-canvas');
     if (canvas && typeof window.RaymanWebSim === 'function') {
       this.raymanSim = new window.RaymanWebSim(canvas, () => this.returnToMenu());
       this.raymanSim.start();
     } else {
-      this.startGenericPreview('rayman', { id: 'rayman', name: 'Rayman Legends', icon_url: 'assets/icons/rayman.png', bin_kb: 72 });
+      this.startGenericPreview('rayman', { id: 'rayman', name: 'Rayman Legends', icon_url: 'assets/icons/rayman.png', bin_kb: 156 });
     }
   }
 

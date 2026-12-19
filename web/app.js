@@ -7,13 +7,13 @@
 const APP_DETAILS_MAP = {
   'rayman': {
     controls: [
-      { key: 'Flèches Gauche / Droite', desc: 'Courir / Changer de héros ou de monde' },
-      { key: 'OK ou Flèche Haut', desc: 'Sauter / Wall-Jump • Maintenir pour planer (hélico)' },
-      { key: 'Shift / Var / XNT / Alpha', desc: 'Attaque signature (Poing, Baffe, Hache, Orbe magique)' },
-      { key: 'Flèche Bas', desc: 'S\'accroupir au sol • Écrasement (Ground Pound) en l\'air' },
-      { key: 'Back', desc: 'Pause / Menu • Quitter vers le Hub depuis l\'écran titre' }
+      { key: 'Flèches Gauche / Droite', desc: 'Courir / Choisir héros ou monde' },
+      { key: 'OK ou Flèche Haut (×2)', desc: 'Saut • Double-saut Spin • Maintenir pour planer' },
+      { key: 'Shift / Var / XNT / Alpha', desc: 'Attaque + Air-Dash en vol (renvoie les bombes !)' },
+      { key: 'Flèche Bas', desc: 'Accroupi • Écrasement (Ground Pound) en l\'air' },
+      { key: 'Back', desc: 'Pause / Menu • Retour Hub depuis le titre' }
     ],
-    tips: '4 héros jouables (Rayman, Globox, Barbara, Grand Minimus) et 4 mondes complets (Forêt Enchantée, Haricot Géant, Fiesta Muertos, Olympus Maximus avec le Boss Roi Crapaud Cuirassé). Libère les 3 Ptizêtres par niveau et attrape les Lums violets Fever x2 !'
+    tips: 'Campagne Histoire complète + Mode Cauchemar (2 vies, ennemis rapides, boss renforcés) ! Affronte le Baron Ventre-Vert (2-1, renvoie ses bombes vertes !) et le Roi Crapaud Cuirassé (4-1, 3 phases : ondes, saut ciblé, charge blindée).'
   },
   'mariokart': {
     controls: [
@@ -233,8 +233,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Constantes mémoire Flash QSPI par modèle NumWorks
   const MAX_FLASH_BYTES_N0110 = 0x903F0000 - 0x90200000; // 1.94 Mo (1984 Ko) N0110 / N0115
   const MAX_FLASH_BYTES_N0120 = 0x903F0000 - 0x90180000; // 2.44 Mo (2496 Ko) N0120
-  const BASE_SLIM_LAUNCHER_BYTES = 102880; // Hub EquaLib allégé (~100 Ko sans Mario Kart / FNAF C)
-  const BASE_FULL_LAUNCHER_BYTES = 1110364; // Hub Complet avec Mario Kart 3D + FNAF C (~1084 Ko)
+  const BASE_SLIM_LAUNCHER_BYTES = 102528; // Hub EquaLib allégé (~100 Ko sans Mario Kart / FNAF C)
+  const BASE_FULL_LAUNCHER_BYTES = 1110012; // Hub Complet avec Mario Kart 3D + FNAF C (~1084 Ko)
   const FULL_HUB_DELTA_BYTES = BASE_FULL_LAUNCHER_BYTES - BASE_SLIM_LAUNCHER_BYTES; // ~981 Ko
   const BASE_LAUNCHER_BYTES = BASE_SLIM_LAUNCHER_BYTES;
   const WP_FRAME_BYTES = 153600;

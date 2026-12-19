@@ -698,6 +698,9 @@ main textarea {
   image-rendering: pixelated;
   display: block;
 }
+img[src*="assets/icons/rayman.png"] {
+  image-rendering: auto !important;
+}
 
 /* Disabled / Over-capacity cards */
 .gallery-card.is-too-heavy,
