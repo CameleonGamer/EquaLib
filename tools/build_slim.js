@@ -24,6 +24,7 @@ const coreSrcFiles = [
   'app_breakout.c',
   'app_puissance4.c',
   'app_morpion.c',
+  'app_rayman.c',
   'app_python.c'
 ];
 
