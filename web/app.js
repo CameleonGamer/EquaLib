@@ -2205,8 +2205,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderCatalog();
     renderCommunitySearch();
 
-    if (catalogApps.length > 0) {
-      updateActiveAppDock(catalogApps[0]);
+    if (catalogApps.length > 0 && activeAppDock) {
+      currentActiveDockApp = catalogApps[0];
+      activeAppDock.classList.remove('dock-visible');
+      activeAppDock.classList.add('dock-hidden');
     }
 
     // Réapplication après rendu du catalogue

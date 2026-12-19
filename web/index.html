@@ -43,8 +43,8 @@
     }
   </script>
 
-  <!-- Typographie système : aucune police externe bloquante -->
-  <link rel="stylesheet" href="liquid-glass.css?v=2">
+  <!-- Design system matte graphite & NumWorks amber -->
+  <link rel="stylesheet" href="equalib-ui.css?v=2">
 
   <style>
     /* Écran NumWorks rétro */
@@ -74,19 +74,10 @@
     <div class="ruby-beta-marquee-track">
       <!-- Bloc 1 -->
       <div class="ruby-beta-item">
-        <span class="ruby-beta-badge">⚠️ BÊTA ACTIVE</span>
-        <span class="ruby-beta-text-main">EquaLib Hub v3.5 • Version Bêta Publique</span>
-        <span class="ruby-beta-separator">✦</span>
-        <span class="ruby-beta-text-sub">Développement &amp; Tests en cours pour NumWorks N0120</span>
-        <span class="ruby-beta-separator">✦</span>
-        <span class="ruby-beta-badge">🕹️ MINI-JEUX ARCADE</span>
-        <span class="ruby-beta-text-main">2048 • Puissance 4 • Pong • Dino • Space Invaders • Casse-Briques</span>
-        <span class="ruby-beta-separator">✦</span>
-        <span class="ruby-beta-text-sub">Rapportez vos bugs &amp; suggestions sur GitHub</span>
-        <span class="ruby-beta-separator">✦</span>
-        <span class="ruby-beta-badge">🎨 GABARIT 320x240</span>
-        <span class="ruby-beta-text-main">Créez vos thèmes &amp; fonds personnalisés</span>
-        <span class="ruby-beta-separator">✦</span>
+        <span class="ruby-beta-badge">BÊTA v3.5</span>
+        <span class="ruby-beta-text-main">EquaLib Hub pour NumWorks N0110 / N0115 / N0120</span>
+        <span class="ruby-beta-separator">•</span>
+        <span class="ruby-beta-text-sub">Rayman Legends, Mario Kart 3D, FNAF et 80+ jeux</span>
       </div>
       <!-- Bloc 2 (Duplicata pour boucle infinie sans saut) -->
       <div class="ruby-beta-item" aria-hidden="true">
@@ -131,18 +122,18 @@
       <!-- Navigation entre Hub, Studio Fond, Convertisseur et Paramètres -->
       <nav class="hidden md:flex items-center gap-1 font-ascii text-xs p-1 bg-[#050B14] border border-[#1E3A68] rounded-lg shadow-[2px_2px_0px_#02060D] shrink-0">
         <a href="index.html" class="px-3 py-1.5 rounded bg-[#162E56] text-[#FFD700] font-bold border border-[#1E3A68] flex items-center gap-1.5 whitespace-nowrap">
-          <span>🎯</span> Hub Apps
+          Hub Apps
         </a>
         <button id="nav-wallpaper-btn" class="px-3 py-1.5 rounded text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#0D1B36] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-          <span>🎨</span> Studio Fond
+          Studio Fond
         </button>
         <a href="converter.html" class="px-3 py-1.5 rounded text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#0D1B36] transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <span>⚡</span> Convertisseur
+          Convertisseur
         </a>
         <button id="nav-settings-btn" class="px-3 py-1.5 rounded text-[#F8FAFC] hover:bg-[#162E56] border border-transparent hover:border-[#1E3A68] font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-          <span>⚙️</span> Options & Thèmes
+          Options
         </button>
-        <button type="button" id="nav-guide-btn" class="px-2.5 py-1 rounded-none text-xs font-mono font-semibold transition-all text-[#8EA5C8] hover:text-[#FFD700] hover:bg-[#11264B] flex items-center gap-1.5 cursor-pointer" title="Lancer le guide interactif"><span>📖</span> <span>Guide D'utilisation</span></button>
+        <button type="button" id="nav-guide-btn" class="px-2.5 py-1 rounded-none text-xs font-mono font-semibold transition-all text-[#8EA5C8] hover:text-[#FFD700] hover:bg-[#11264B] flex items-center gap-1.5 cursor-pointer" title="Lancer le guide interactif">Guide</button>
       </nav>
 
       <!-- Statut USB et Outils -->
@@ -179,7 +170,7 @@
 
         <!-- Bouton Connecter -->
         <button id="connect-btn" class="px-3.5 py-1.5 rounded-lg btn-cyber-gold text-xs transition-all flex items-center gap-1.5 font-ascii shrink-0 whitespace-nowrap cursor-pointer">
-          <span>🔌</span> <span class="whitespace-nowrap">Connecter</span>
+          <span class="whitespace-nowrap">Connecter</span>
         </button>
       </div>
 
@@ -194,36 +185,35 @@
         <!-- Texte de présentation -->
         <div class="lg:col-span-7 space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 border-2 border-[#FFD700] bg-[#030814] text-[#FFD700] font-mono text-xs font-bold tracking-wider shadow-[3px_3px_0px_#01040A]">
-            <span class="animate-pulse">⚡</span>
-            <span>&gt;_ NUMWORKS N0120 &amp; N0110 / N0115 // EADK NATIVE HUB v3.5</span>
+            <span>N0110 · N0115 · N0120 — Hub natif EADK</span>
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white font-orbitron tracking-wide leading-tight uppercase">
-            Toutes vos applications NumWorks, <span class="bg-gradient-to-r from-[#FFD700] via-[#FF9100] to-[#FF4500] bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(255,215,0,0.6)]">au même endroit.</span>
+            Vos jeux et outils sur <span>NumWorks</span>.
           </h1>
           <p class="text-xs sm:text-sm text-[#8EA5C8] leading-relaxed max-w-2xl font-mono">
-            Explorez les jeux, outils et applications pour votre calculatrice. Choisissez vos favoris, puis préparez leur installation en USB.
+            Composez votre pack d'applications natives (C/NWA), testez dans le simulateur et installez en USB depuis le navigateur.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#catalogue" class="eq-primary-action">Explorer les applications <span aria-hidden="true">↓</span></a>
-            <button type="button" id="hero-connect-btn" class="eq-secondary-action" onclick="document.getElementById('connect-btn')?.click()">Connecter ma calculatrice</button>
+            <a href="#catalogue" class="eq-primary-action">Parcourir le catalogue</a>
+            <button type="button" id="hero-connect-btn" class="eq-secondary-action" onclick="document.getElementById('connect-btn')?.click()">Connecter la calculatrice</button>
           </div>
 
           <!-- Badges des points forts -->
           <div class="pt-1 flex flex-wrap gap-2 font-mono">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] text-xs font-bold text-[#F8FAFC] shadow-[2px_2px_0px_#01040A] uppercase tracking-wider transition-colors">
-              🏎️ Mario Kart 3D
+              Mario Kart 3D
             </span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] text-xs font-bold text-[#F8FAFC] shadow-[2px_2px_0px_#01040A] uppercase tracking-wider transition-colors">
-              🧪 Tableau Périodique (118 élém.)
+              Rayman Legends
             </span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] text-xs font-bold text-[#F8FAFC] shadow-[2px_2px_0px_#01040A] uppercase tracking-wider transition-colors">
-              📚 Fiches Révision Maths/Sc.
+              Tableau périodique
             </span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] text-xs font-bold text-[#F8FAFC] shadow-[2px_2px_0px_#01040A] uppercase tracking-wider transition-colors">
-              🕹️ Jeux Natifs 60 FPS
+              Fiches Maths / Physique
             </span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border-2 border-[#FFD700] bg-[#030814] text-xs font-bold text-[#FFD700] shadow-[2px_2px_0px_#01040A] uppercase tracking-wider">
-              ⚡ Flash USB 1-Clic
+              Flash WebUSB direct
             </span>
           </div>
 
@@ -376,30 +366,30 @@
       <!-- 1. Presets de thèmes directs en 1-clic -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="quick-themes-container">
         <span class="text-xs font-mono font-extrabold text-[#FFD700] flex items-center gap-1.5 shrink-0 px-1 tracking-wider uppercase">
-          <span>🎨</span> Thèmes :
+          Thèmes :
         </span>
-        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#FFD700] bg-[#030814] text-[#FFD700] shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="default">⚡ NumWorks</button>
-        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-pink-400 bg-[#030814] text-pink-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="sakura">🌸 Sakura</button>
-        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-cyan-400 bg-[#030814] text-cyan-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="hacker">💻 Hacker</button>
-        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-amber-400 bg-[#030814] text-amber-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="bee">🐝 Abeille</button>
-        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-red-400 bg-[#030814] text-red-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="mario">🍄 Mario</button>
-        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-lime-400 bg-[#030814] text-lime-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="gameboy">🕹️ GameBoy</button>
-        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] text-[#FFD700] shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="custom" title="Thème Custom (Mon Fond)">🎨 Custom</button>
+        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#FFD700] bg-[#030814] text-[#FFD700] shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="default">NumWorks</button>
+        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-pink-400 bg-[#030814] text-pink-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="sakura">Sakura</button>
+        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-cyan-400 bg-[#030814] text-cyan-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="hacker">Hacker</button>
+        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-amber-400 bg-[#030814] text-amber-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="bee">Abeille</button>
+        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-red-400 bg-[#030814] text-red-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="mario">Mario</button>
+        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-lime-400 bg-[#030814] text-lime-300 shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="gameboy">GameBoy</button>
+        <button class="quick-theme-pill px-2.5 py-1 text-xs font-mono font-bold border-2 border-[#1B3B6F] hover:border-[#FFD700] bg-[#030814] text-[#FFD700] shadow-[2px_2px_0px_#01040A] cursor-pointer shrink-0 uppercase tracking-wider" data-theme="custom" title="Thème Custom (Mon Fond)">Custom</button>
       </div>
 
       <!-- 2. Mode Galerie carrée / Mode Liste & Bouton Paramètres -->
       <div class="flex items-center gap-2.5 shrink-0 justify-between md:justify-end">
         <div class="flex items-center gap-1 bg-[#030814] p-0.5 border border-[#1B3B6F] shadow-[1px_1px_0px_#01040A]">
           <button id="quick-view-gallery-btn" class="px-2.5 py-1 text-xs font-mono font-bold bg-[#FFD700] text-black border border-black flex items-center gap-1.5 cursor-pointer shadow-[1px_1px_0px_#01040A] uppercase tracking-wider" title="Mode Galerie (Tuiles carrées)">
-            <span>⏹️</span> Galerie
+            Galerie
           </button>
           <button id="quick-view-list-btn" class="px-2.5 py-1 text-xs font-mono font-semibold text-[#8EA5C8] hover:text-[#F8FAFC] flex items-center gap-1.5 cursor-pointer uppercase tracking-wider" title="Mode Liste">
-            <span>☰</span> Liste
+            Liste
           </button>
         </div>
 
         <button id="quick-settings-btn" class="px-3.5 py-1.5 bg-[#11264B] hover:bg-[#1B3B6F] text-[#F8FAFC] border-2 border-[#FFD700] text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_#01040A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none uppercase tracking-wider" title="Personnalisation avancée & Roue chromatique">
-          <span>⚙️</span> Options
+          Options
         </button>
       </div>
     </div>
@@ -420,21 +410,15 @@
         <!-- Barre d'onglets Catalogue, Recherche Web, Studio Fond & Import -->
         <div class="flex items-center gap-1.5 p-1 bg-[#09152B] border-2 border-[#1B3B6F] border-t-3 border-t-[#FFD700] shadow-[3px_3px_0px_#01040A]">
           <button id="tab-btn-catalog" class="flex-1 py-1.5 px-2.5 text-xs font-mono font-bold transition-all bg-[#FFD700] text-black border border-black shadow-[1px_1px_0px_#01040A] flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider">
-            <span>📦</span>
             <span>Apps</span>
           </button>
           <button id="tab-btn-search" class="flex-1 py-1.5 px-2.5 text-xs font-mono font-bold transition-all text-[#8EA5C8] hover:text-[#F8FAFC] hover:bg-[#11264B] flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider">
-            <span>🌐</span>
             <span>Web (.nws)</span>
-            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
           </button>
           <button id="tab-btn-wallpaper" class="flex-1 py-1.5 px-2.5 text-xs font-mono font-bold transition-all text-[#8EA5C8] hover:text-[#F8FAFC] hover:bg-[#11264B] flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider" title="Studio Thème & Fond d'écran 320x240">
-            <span>🎨</span>
             <span>Studio Fond</span>
-            <span class="text-[9px] px-1 py-0.2 bg-amber-400/20 text-[#FFD700] border border-amber-400/40">New</span>
           </button>
           <button id="tab-btn-import" class="flex-1 py-1.5 px-2.5 text-xs font-mono font-bold transition-all text-[#8EA5C8] hover:text-[#F8FAFC] hover:bg-[#11264B] flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider">
-            <span>🔗</span>
             <span>Importer</span>
           </button>
         </div>
@@ -445,9 +429,9 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#09152B] p-3 border-2 border-[#1B3B6F] border-t-3 border-t-[#FFD700] shadow-[3px_3px_0px_#01040A]">
             <div>
               <h3 class="font-extrabold text-xs text-[#F8FAFC] flex items-center gap-2 font-orbitron uppercase tracking-wider">
-                <span>⚡</span> Catalogue Applications
+                Catalogue Applications
               </h3>
-              <p class="text-[11px] text-[#8EA5C8] font-mono">&gt;_ Optimisées STM32H725 • Jeux issus de <a href="https://github.com/Mason363/NumPlay" target="_blank" rel="noopener noreferrer" class="text-[#38BDF8] underline hover:text-[#FFD700]">github.com/Mason363/NumPlay</a></p>
+              <p class="text-[11px] text-[#8EA5C8] font-mono">Optimisées STM32H725 · Jeux issus de <a href="https://github.com/Mason363/NumPlay" target="_blank" rel="noopener noreferrer" class="text-[#38BDF8] underline hover:text-[#FFD700]">github.com/Mason363/NumPlay</a></p>
             </div>
 
             <div class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 font-mono" id="category-filters">
@@ -455,16 +439,16 @@
                 Toutes
               </button>
               <button class="cat-pill px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#050B14] hover:bg-[#162E56] text-[#94A3B8] hover:text-[#F8FAFC] border border-[#1E3A68] transition-all cursor-pointer" data-category="Jeux / Arcade">
-                🎮 Jeux
+                Jeux
               </button>
               <button class="cat-pill px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#050B14] hover:bg-[#162E56] text-[#94A3B8] hover:text-[#F8FAFC] border border-[#1E3A68] transition-all cursor-pointer" data-category="Sciences">
-                🧪 Sciences
+                Sciences
               </button>
               <button class="cat-pill px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#050B14] hover:bg-[#162E56] text-[#94A3B8] hover:text-[#F8FAFC] border border-[#1E3A68] transition-all cursor-pointer" data-category="Révision">
-                📚 Révision
+                Révision
               </button>
               <button class="cat-pill px-2.5 py-1 rounded text-xs font-mono font-semibold bg-[#050B14] hover:bg-[#162E56] text-[#94A3B8] hover:text-[#F8FAFC] border border-[#1E3A68] transition-all cursor-pointer" data-category="Maths">
-                📐 Maths
+                Maths
               </button>
             </div>
           </div>
@@ -486,20 +470,20 @@
               <div class="flex items-center gap-2">
                 <div class="flex items-center gap-1 bg-[#050B14] border border-[#1E3A68] p-0.5 rounded shadow-[1px_1px_0px_#02060D]">
                   <button id="view-mode-gallery-btn" class="px-2.5 py-0.5 rounded text-xs font-mono font-bold transition-all bg-[#FFD700] text-black border border-black flex items-center gap-1 cursor-pointer shadow-[1px_1px_0px_#02060D]" title="Mode Galerie (Tuiles carrées)">
-                    <span>⏹️</span> <span class="text-[11px] font-bold">Galerie</span>
+                    <span class="text-[11px] font-bold">Galerie</span>
                   </button>
                   <button id="view-mode-list-btn" class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold transition-all text-[#94A3B8] hover:text-[#F8FAFC] flex items-center gap-1 cursor-pointer" title="Mode Liste">
-                    <span>☰</span> <span class="text-[11px] font-bold">Liste</span>
+                    <span class="text-[11px] font-bold">Liste</span>
                   </button>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <label for="catalog-sort" class="text-[11px] text-[#94A3B8] font-mono hidden sm:inline">Tri :</label>
                   <select id="catalog-sort" class="bg-[#050B14] border-2 border-[#1E3A68] focus:border-[#FFD700] text-[#F8FAFC] text-[11px] font-mono rounded px-2 py-1 transition-all cursor-pointer shadow-[1px_1px_0px_#02060D]">
-                    <option value="recommended">⭐ Recommandées</option>
-                    <option value="name_asc">🔤 Nom (A → Z)</option>
-                    <option value="name_desc">🔤 Nom (Z → A)</option>
-                    <option value="size_asc">📦 Taille (croissante)</option>
-                    <option value="size_desc">📦 Taille (décroissante)</option>
+                    <option value="recommended">Recommandées</option>
+                    <option value="name_asc">Nom (A → Z)</option>
+                    <option value="name_desc">Nom (Z → A)</option>
+                    <option value="size_asc">Taille (croissante)</option>
+                    <option value="size_desc">Taille (décroissante)</option>
                   </select>
                 </div>
               </div>
@@ -954,7 +938,7 @@
   </div>
 
   <!-- ==================== BANDEAU FLOTTANT EN BAS AU CENTRE : APP ACTIVE (GALLERY DOCK) ==================== -->
-  <div id="active-app-dock" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-xl w-[92%] sm:w-auto px-4 py-2.5 rounded-none bg-[#09152B] border-2 border-[#FFD700] shadow-[6px_6px_0px_#01040A,0_0_28px_rgba(255,215,0,0.4)] hidden sm:flex items-center justify-between gap-4 dock-visible transition-all">
+  <div id="active-app-dock" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-xl w-[92%] sm:w-auto px-4 py-2.5 rounded-none bg-[#09152B] border-2 border-[#FFD700] shadow-[6px_6px_0px_#01040A,0_0_28px_rgba(255,215,0,0.4)] hidden sm:flex items-center justify-between gap-4 dock-hidden transition-all">
     <div class="flex items-center gap-3 min-w-0">
       <div id="dock-app-icon" class="w-10 h-10 rounded-none border-2 border-black bg-[#FFD700] text-black flex items-center justify-center font-bold text-xl shadow-[2px_2px_0px_#01040A] shrink-0">
         🏎️
@@ -1315,6 +1299,6 @@
   <script src="crt_math.js?v=114"></script>
   <script src="wallpaper_studio.js?v=115"></script>
   <script src="walkthrough_guide.js?v=114"></script>
-  <script src="app.js?v=119"></script>
+  <script src="app.js?v=120"></script>
 </body>
 </html>
