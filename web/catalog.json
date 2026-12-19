@@ -1499,11 +1499,15 @@
     "id": "rayman",
     "name": "Rayman Legends – NumWorks Edition",
     "author": "EquaLib Arcade",
-    "version": "0.1",
-    "size_kb": 45,
+    "version": "2.0",
+    "size_kb": 85,
+    "bin_kb": 72,
     "category": "Jeux / Plateforme",
-    "description": "Fangame non officiel : traverse la Forêt des Lums, saute, plane, frappe les ennemis et collecte les Lums.",
+    "format": "NWA",
+    "download_url": "apps/rayman/RaymanLegends.nwa",
+    "description": "Recréé de zéro façon Rayman Legends : 4 héros (Rayman, Globox, Barbara, Grand Minimus), 4 mondes en parallaxe (Forêt Enchantée, Haricot Géant, Fiesta Muertos, Olympus Maximus + Boss Roi Crapaud), Lums, Fever x2, cages de Ptizêtres, Murfy, Lividstones, Darktoons et guêpes.",
     "icon_initial": "🌀",
+    "icon_url": "assets/icons/rayman.png",
     "color": "#F59E0B",
     "recommended": true
   }

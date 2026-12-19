@@ -1451,6 +1451,7 @@ describe('7. Compilation et Validité Syntaxique des Jeux Python (.NWS)', () => 
         },
         requestAnimationFrame: (cb) => { setImmediate(cb); return 1; },
         cancelAnimationFrame: () => {},
+        matchMedia: () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }),
         soundFx: {
           playClick: () => {},
           playSuccess: () => {},
@@ -1592,7 +1593,7 @@ describe('7. Compilation et Validité Syntaxique des Jeux Python (.NWS)', () => 
         // Vider le pack bascule vers le Hub allégé (~99 Ko) et débloque Angry Birds, Among Us, FNAF et Clash Royale même sur N0110
         getOrCreateElement('btn-pack-clear').click();
         const memBreakdown = getOrCreateElement('memory-breakdown');
-        assert(memBreakdown.textContent.includes('Hub EquaLib : 99 Ko') && memBreakdown.textContent.includes('Libre pack : 2397 Ko'), `Détail mémoire N0120 vide doit afficher Hub 99 Ko + 2397 Ko libres (reçu: ${memBreakdown.textContent})`);
+        assert(memBreakdown.textContent.includes('Hub EquaLib : 100 Ko') && memBreakdown.textContent.includes('Libre pack : 2396 Ko'), `Détail mémoire N0120 vide doit afficher Hub 100 Ko + 2396 Ko libres (reçu: ${memBreakdown.textContent})`);
         for (const id of ['np_angrybirds', 'np_amongus', 'fnaf', 'np_clashroyale', 'np_fnaf3', 'np_celeste']) {
           const card120 = catalogList.children.find(c => c.getAttribute('data-app-id') === id);
           assert(card120 && !card120.className.includes('is-too-heavy'), `${id} doit être sélectionnable pack vide sur N0120`);
@@ -1600,7 +1601,7 @@ describe('7. Compilation et Validité Syntaxique des Jeux Python (.NWS)', () => 
 
         global.window.setTargetModel('N0110', false);
         assert(memText.textContent.includes('1.94 Mo'), `Jauge N0110 doit afficher 1.94 Mo (reçu: ${memText.textContent})`);
-        assert(memBreakdown.textContent.includes('Hub EquaLib : 99 Ko') && memBreakdown.textContent.includes('Libre pack : 1885 Ko'), `Détail mémoire N0110 vide doit afficher Hub 99 Ko + 1885 Ko libres (reçu: ${memBreakdown.textContent})`);
+        assert(memBreakdown.textContent.includes('Hub EquaLib : 100 Ko') && memBreakdown.textContent.includes('Libre pack : 1884 Ko'), `Détail mémoire N0110 vide doit afficher Hub 100 Ko + 1884 Ko libres (reçu: ${memBreakdown.textContent})`);
         for (const id of ['np_angrybirds', 'np_amongus', 'fnaf', 'np_clashroyale']) {
           const card110 = catalogList.children.find(c => c.getAttribute('data-app-id') === id);
           assert(card110 && !card110.className.includes('is-too-heavy'), `${id} doit être sélectionnable pack vide sur N0110`);
@@ -1740,6 +1741,67 @@ describe('7. Compilation et Validité Syntaxique des Jeux Python (.NWS)', () => 
       } finally {
         global.EquaLibLinker = prevLinker;
       }
+    });
+  });
+
+  await describe('23. Rayman Legends – NumWorks Edition (NWA natif, Atlas & Simulateur)', async () => {
+    it('Catalogue, icône et atlas sprite sheet Rayman Legends sont complets', () => {
+      const catalog = JSON.parse(fs.readFileSync('web/catalog.json', 'utf8'));
+      const ray = catalog.find(a => a.id === 'rayman');
+      assert(ray, 'Entrée rayman présente dans catalog.json');
+      assert.strictEqual(ray.format, 'NWA', 'rayman doit être au format NWA');
+      assert.strictEqual(ray.download_url, 'apps/rayman/RaymanLegends.nwa', 'download_url RaymanLegends.nwa attendu');
+      assert.strictEqual(ray.icon_url, 'assets/icons/rayman.png', 'icon_url rayman.png attendu');
+      assert(fs.existsSync('web/apps/rayman/RaymanLegends.nwa'), 'RaymanLegends.nwa doit exister');
+      assert(fs.existsSync('web/assets/icons/rayman.png'), 'rayman.png doit exister');
+      assert(fs.existsSync('web/assets/rayman/atlas.png'), 'atlas.png doit exister');
+      const atlas = JSON.parse(fs.readFileSync('web/assets/rayman/atlas.json', 'utf8'));
+      assert.strictEqual(Object.keys(atlas.sprites).length, 117, '117 sprites attendus dans atlas.json');
+      assert(fs.readFileSync('launcher/include/rayman_icon_data.h', 'utf8').includes('s_icon_rayman_rgb[400]'), 'Icône Hub Rayman 20x20 requise');
+    });
+
+    await itAsync('RaymanLegends.nwa se lie proprement via nwa_linker.js sur N0120_58, N0115 et N0110', async () => {
+      const prevLinker = global.EquaLibLinker;
+      delete require.cache[require.resolve('../web/nwa_linker.js')];
+      require('../web/nwa_linker.js');
+      if (!global.EquaLibLinker && global.window && global.window.EquaLibLinker) {
+        global.EquaLibLinker = global.window.EquaLibLinker;
+      }
+      try {
+        const EquaLibBundler = require('../web/bundler.js');
+        const bundler = new EquaLibBundler({ targetModel: 'N0120' });
+        const rayNwa = fs.readFileSync('web/apps/rayman/RaymanLegends.nwa');
+        for (const cfg of [
+          { targetModel: 'N0120_58', flashAddress: 0x90580000, expectRamMin: 0x24013400, expectRamMax: 0x24035e64 },
+          { targetModel: 'N0115', flashAddress: 0x90600000, expectRamMin: 0x20013400, expectRamMax: 0x20037000 },
+          { targetModel: 'N0110', flashAddress: 0x90200000, expectRamMin: 0x20001c00, expectRamMax: 0x200245c0 }
+        ]) {
+          const res = await bundler.buildBundle([
+            { id: 'rayman', name: 'Rayman Legends', category: 'Jeux / Plateforme', format: 'NWA', data: new Uint8Array(rayNwa) }
+          ], 'bin', cfg);
+          const buf = Buffer.from(res.arrayBuffer);
+          const off = bundler.findManifestOffset(buf);
+          assert(off !== -1, 'Manifest introuvable');
+          const dOff = buf.readUInt32LE(off + 24 + 136);
+          const dSize = buf.readUInt32LE(off + 24 + 140);
+          assert(dOff > 0 && dSize > 50000, `Payload Rayman invalide sur ${cfg.targetModel}: ${dSize}`);
+          assert.strictEqual(buf.readUInt32LE(dOff), 0xdec0beba, 'Magic EADK Rayman invalide');
+          const eOff = buf.readUInt32LE(dOff + 20);
+          const ramStart = buf.readUInt32LE(dOff + eOff + 0x30);
+          const flashPtr = buf.readUInt32LE(dOff + eOff + 0x38);
+          assert(ramStart >= cfg.expectRamMin && ramStart < cfg.expectRamMax, `RAM Rayman invalide sur ${cfg.targetModel}: 0x${ramStart.toString(16)}`);
+          assert(flashPtr >= cfg.flashAddress && flashPtr < 0x90800000, `Flash Rayman invalide sur ${cfg.targetModel}: 0x${flashPtr.toString(16)}`);
+          assert(buf.length < 220000, `Pack Slim + Rayman doit rester compact (< 220 Ko), reçu ${buf.length}`);
+        }
+      } finally {
+        global.EquaLibLinker = prevLinker;
+      }
+    });
+
+    it('Simulateur web dispatch rayman vers la vue RAYMAN', () => {
+      const sim = new window.NumWorksSimulator('sim-screen');
+      sim.launchApp('rayman', { id: 'rayman', name: 'Rayman Legends – NumWorks Edition' });
+      assert.strictEqual(sim.currentView, 'RAYMAN', 'launchApp(rayman) doit activer la vue RAYMAN');
     });
   });
 

@@ -7,6 +7,7 @@
 #include "storage.h"
 #include "game_icons_data.h"
 #include "numplay_icons_data.h"
+#include "rayman_icon_data.h"
 
 /* Déclarations mini libc */
 size_t strlen(const char* s);
@@ -748,6 +749,10 @@ static void draw_app_icon(const equalib_manifest_app_t* app, int cx, int cy, uin
     uint8_t app_type = app ? app->app_type : 0;
     if (app_type == APP_TYPE_MARIOKART) {
         draw_bitmap_icon_20x20(cx, cy, s_icon_mariokart_rgb, s_icon_mariokart_mask);
+    } else if (app_type == APP_TYPE_RAYMAN ||
+               (app && app->id[0] == 'r' && app->id[1] == 'a' && app->id[2] == 'y' &&
+                app->id[3] == 'm' && app->id[4] == 'a' && app->id[5] == 'n')) {
+        draw_bitmap_icon_20x20(cx, cy, s_icon_rayman_rgb, s_icon_rayman_mask);
     } else if (app_type == APP_TYPE_FLAPPY) {
         draw_bitmap_icon_20x20(cx, cy, s_icon_flappy_rgb, s_icon_flappy_mask);
     } else if (app_type == APP_TYPE_2048) {
@@ -1437,13 +1442,16 @@ int main(int argc, char* argv[]) {
 
 #ifndef EQUALIB_SLIM
             if (type == APP_TYPE_MARIOKART) run_mariokart_app();
-            else if (type == APP_TYPE_RAYMAN) run_rayman_app();
             else
 #else
             if (0) {}
             else
 #endif
-            if (type == APP_TYPE_PERIODIC) run_periodic_table_app();
+            if (type == APP_TYPE_RAYMAN && app->data_size > 0) {
+                uintptr_t flash_base = get_app_flash_base();
+                const uint8_t* bin_ptr = (const uint8_t*)(flash_base + app->data_offset);
+                run_native_app((const char*)app->name, bin_ptr, app->data_size);
+            } else if (type == APP_TYPE_PERIODIC) run_periodic_table_app();
             else if (type == APP_TYPE_COURSES) run_courses_app();
             else if (type == APP_TYPE_MATH_TOOLS) run_math_tools_app();
             else if (type == APP_TYPE_FLAPPY) run_flappy_app();

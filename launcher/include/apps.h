@@ -5,7 +5,6 @@
 #include <stddef.h>
 
 void run_mariokart_app(void);
-void run_rayman_app(void);
 void run_periodic_table_app(void);
 void run_courses_app(void);
 void run_math_tools_app(void);

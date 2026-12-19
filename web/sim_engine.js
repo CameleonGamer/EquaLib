@@ -88,7 +88,8 @@ class NumWorksSimulator {
       { id: 'puissance4', name: '13. Puissance 4', cat: 'Tactique', type: 'PUISSANCE4', icon: '🟡', icon_url: 'assets/icons/puissance4.png' },
       { id: 'morpion', name: '14. Morpion (Tic-Tac-Toe)', cat: 'Tactique', type: 'MORPION', icon: '❌', icon_url: 'assets/icons/morpion.png' },
       { id: 'fnaf', name: '15. Five Nights at Freddy\'s', cat: 'Horreur', type: 'FNAF', icon: '🐻', icon_url: 'assets/icons/fnaf.png' },
-      { id: 'settings', name: '16. Paramètres & Thèmes', cat: 'Options', type: 'SETTINGS', icon: '⚙️' }
+      { id: 'rayman', name: '16. Rayman Legends', cat: 'Plateforme', type: 'RAYMAN', icon: '🌀', icon_url: 'assets/icons/rayman.png' },
+      { id: 'settings', name: '17. Paramètres & Thèmes', cat: 'Options', type: 'SETTINGS', icon: '⚙️' }
     ];
 
     let savedSettings = null;
@@ -369,6 +370,14 @@ class NumWorksSimulator {
         else if (e.key === '*' || e.key === '+' || keyL === 'x') { e.preventDefault(); this.marioUseItem?.(); }
         else if (keyL === 'm' || keyL === 'v') { e.preventDefault(); this.marioToggleMinimap?.(); }
         else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); this.returnToMenu(); }
+      } else if (this.currentView === 'RAYMAN' && this.raymanSim) {
+        if (e.key === 'ArrowLeft' || keyL === 'q' || keyL === 'a') { e.preventDefault(); this.raymanSim.setKey('left', true); }
+        else if (e.key === 'ArrowRight' || keyL === 'd') { e.preventDefault(); this.raymanSim.setKey('right', true); }
+        else if (e.key === 'ArrowUp' || keyL === 'w' || keyL === 'z') { e.preventDefault(); this.raymanSim.setKey('up', true); }
+        else if (e.key === 'ArrowDown' || keyL === 's') { e.preventDefault(); this.raymanSim.setKey('down', true); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.raymanSim.setKey('ok', true); }
+        else if (e.key === 'Shift' || keyL === 'x' || keyL === 'v') { e.preventDefault(); this.raymanSim.setKey('atk', true); }
+        else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); this.raymanSim.setKey('back', true); }
       } else {
         if (e.key === 'Escape' || e.key === 'Backspace') {
           e.preventDefault();
@@ -385,6 +394,14 @@ class NumWorksSimulator {
         if (e.key === 'ArrowUp' || keyL === 'z' || keyL === 'w') this.marioAccel?.(false);
         if (e.key === 'ArrowDown' || keyL === 's') this.marioBrake?.(false);
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || keyL === 'q' || keyL === 'd' || keyL === 'a') this.marioSteer?.(0);
+      } else if (this.currentView === 'RAYMAN' && this.raymanSim) {
+        if (e.key === 'ArrowLeft' || keyL === 'q' || keyL === 'a') this.raymanSim.setKey('left', false);
+        if (e.key === 'ArrowRight' || keyL === 'd') this.raymanSim.setKey('right', false);
+        if (e.key === 'ArrowUp' || keyL === 'w' || keyL === 'z') this.raymanSim.setKey('up', false);
+        if (e.key === 'ArrowDown' || keyL === 's') this.raymanSim.setKey('down', false);
+        if (e.key === 'Enter' || e.key === ' ') this.raymanSim.setKey('ok', false);
+        if (e.key === 'Shift' || keyL === 'x' || keyL === 'v') this.raymanSim.setKey('atk', false);
+        if (e.key === 'Escape' || e.key === 'Backspace') this.raymanSim.setKey('back', false);
       }
     });
 
@@ -562,6 +579,13 @@ class NumWorksSimulator {
       else if (action === 'RIGHT') this.marioSteer?.(1);
       else if (action === 'OK') this.marioAction?.();
       else if (action === 'BACK') this.returnToMenu();
+    } else if (this.currentView === 'RAYMAN' && this.raymanSim) {
+      const kMap = { LEFT: 'left', RIGHT: 'right', UP: 'up', DOWN: 'down', OK: 'ok', BACK: 'back' };
+      const kName = kMap[action];
+      if (kName) {
+        this.raymanSim.setKey(kName, true);
+        setTimeout(() => this.raymanSim?.setKey(kName, false), 140);
+      }
     } else {
       if (action === 'BACK') this.returnToMenu();
     }
@@ -627,6 +651,9 @@ class NumWorksSimulator {
     } else if (t === 'MARIO' || t.includes('MARIO') || t.includes('KART')) {
       this.currentView = 'MARIO';
       this.startMarioKartPreview();
+    } else if (t === 'RAYMAN' || t.includes('RAYMAN')) {
+      this.currentView = 'RAYMAN';
+      this.startRaymanGame();
     } else {
       this.currentView = type;
       this.startGenericPreview(type, appMeta);
@@ -840,6 +867,10 @@ class NumWorksSimulator {
   returnToMenu() {
     window.soundFx?.playClick();
     this.fnafCleanup?.();
+    if (this.raymanSim) {
+      this.raymanSim.stop();
+      this.raymanSim = null;
+    }
     if (this.gameLoopId) {
       cancelAnimationFrame(this.gameLoopId);
       this.gameLoopId = null;
@@ -5494,6 +5525,23 @@ class NumWorksSimulator {
     loop();
   }
 
+
+  startRaymanGame() {
+    if (this.raymanSim) {
+      this.raymanSim.stop();
+      this.raymanSim = null;
+    }
+    this.title.textContent = 'Rayman Legends';
+    this.topbar.style.backgroundColor = '#F59E0B';
+    this.content.innerHTML = `<canvas id="sim-rayman-canvas" width="320" height="240" class="w-full h-full block bg-[#18122E]" style="image-rendering: pixelated;"></canvas>`;
+    const canvas = document.getElementById('sim-rayman-canvas');
+    if (canvas && typeof window.RaymanWebSim === 'function') {
+      this.raymanSim = new window.RaymanWebSim(canvas, () => this.returnToMenu());
+      this.raymanSim.start();
+    } else {
+      this.startGenericPreview('rayman', { id: 'rayman', name: 'Rayman Legends', icon_url: 'assets/icons/rayman.png', bin_kb: 72 });
+    }
+  }
 
   startGenericPreview(type, appMeta = null) {
     const appObj = (this.apps || []).find(a => a.type === type || a.id === type) || appMeta || (this.apps || [])[this.selectedIndex];
